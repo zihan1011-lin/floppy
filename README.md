@@ -15,10 +15,11 @@ floppy runs in the background. Each time you save a project, it copies the beats
 ## What it does
 
 - **Collects by itself.** Save in FL Studio as usual. floppy finds the files from outside the project and copies them in.
-- **Backs up by itself.** Choose a USB stick, an external drive or a folder. It runs when the drive is plugged in and after every save. Earlier versions of a project are kept for 30 days, or longer if you like.
+- **Backs up by itself.** Choose a USB stick or an external drive, and any folder on it. It runs when the drive is plugged in and after every save. Earlier versions of a project are kept for 30 days, or longer if you like.
 - **Shows missing files.** See which projects have lost a sample. When you find the file again, floppy puts it in place.
 - **Checks before you delete.** Pick a folder you want to clear out and see which files your projects still need.
-- **Keeps projects in order.** Categories, notes, tempo and key. Play any beat, take or export without opening FL Studio.
+- **Keeps projects in order.** Categories, notes, tempo and key. Play any beat, take or sample without opening FL Studio, and loop it if you like.
+- **Lets you hear the whole song.** Drop in a finished song, or have FL Studio export an MP3 in the background with one click.
 
 ![A project](docs/project-en.png)
 
@@ -36,9 +37,11 @@ floppy runs in the background. Each time you save a project, it copies the beats
 2. Follow the three steps: your projects folder, a backup drive, and one setting in FL Studio.
 3. Close the window. floppy keeps working, and you can open it again from the corner of the taskbar.
 
+To update, quit floppy from the taskbar corner and run the new installer. Your settings stay.
+
 ## Good to know
 
-This is a beta (0.1.0). It is free to download while it is being tested, and you use it at your own risk.
+This is a beta (0.2.0). It is free to download while it is being tested, and you use it at your own risk.
 
 - It works on Windows 10 and 11 with FL Studio. Mac, Logic and Ableton aren't supported yet.
 - It hasn't been tried by many people. Keep any backup you already have, and try it on a less important project first.
