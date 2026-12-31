@@ -10,55 +10,123 @@ English · [中文](README.zh.md)
 
 <a href="https://github.com/zihan1011-lin/floppy/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/get-en-dark.png"><img src="docs/get-en-light.png" height="44" alt="Download floppy"></picture></a>
 
-<sub>Windows 10 and 11 · Mac with Apple silicon · Free beta</sub>
+<sub>Windows 10 and 11 · Mac with Apple silicon · Free beta · English and Chinese</sub>
 
 </div>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/film-en-dark.webp"><img src="docs/film-en-light.webp" alt="Opening a project in floppy, playing its song, and adding it to a second category"></picture>
 
-Drag a downloaded beat into FL Studio, and the project only remembers where the file is. Clear out Downloads, and the beat is gone.
+Drag a downloaded beat into FL Studio, and the project only remembers where the file is. Clear out Downloads, and the beat is gone. floppy sits in the background, copies those files into the project, and backs everything up. It also puts your FL Studio, Ableton Live and Logic Pro projects in one list, where you can play them without opening them.
 
-floppy sits in the background and keeps that from happening.
+**Contents:** [How it works](#how-it-works) · [Auto collect](#auto-collect) · [Backup](#backup) · [Your projects](#your-projects) · [Missing files](#missing-files) · [Before you delete](#before-you-delete) · [Works with](#works-with) · [Install](#install) · [Privacy](#privacy) · [Questions](#questions) · [About this beta](#about-this-beta)
 
-<br>
+## How it works
 
-## Collects by itself
+1. **Choose your projects folder.** floppy lists the projects in it. Clear any that aren't yours.
+2. **Choose a backup drive.** A USB stick, an external drive or any folder on it. You can choose more than one.
+3. **Add the folder in FL Studio.** Only for FL Studio, and only once: **Options > File settings > Browser extra search folders**. If an original is deleted, this is where FL finds the copy in your project.
+4. **Close the window.** floppy keeps working in the background and starts with your computer. Open it again from the taskbar corner on Windows or the menu bar on a Mac.
 
-Save in FL Studio as usual. floppy copies the beats and samples you used into the project's own folder.
+After that, save your projects as usual.
+
+## Auto collect
+
+When you save a project in FL Studio, floppy checks which beats, samples and recordings it uses. Any that are outside the project are copied to its `Samples` folder.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/collect-en-dark.webp"><img src="docs/collect-en-light.webp" alt="The files floppy collected, project by project"></picture>
 
-## Backs up by itself
+Before you save:
 
-Plug in a USB stick or an external drive. Every save is backed up, and earlier versions stay for 30 days or longer.
+```text
+Downloads/
+└── beat 140.mp3
+My Song/
+└── My Song.flp
+```
+
+After:
+
+```text
+Downloads/
+└── beat 140.mp3        still where it was
+My Song/
+├── My Song.flp         not changed
+└── Samples/
+    └── beat 140.mp3    the copy
+```
+
+- WAV, MP3, FLAC, AIFF, OGG and M4A are supported.
+- **Collect now** goes through all your projects at once, for example after copying in a project from someone else.
+- Each collected file is stored a second time, so projects take more space.
+
+**Auto collect works with FL Studio only for now.** In Ableton and Logic projects, floppy lists the files that are outside the project, and you bring them in yourself:
+
+- Ableton Live: **File > Collect All and Save**
+- Logic Pro: **File > Project Settings > Assets**, select what to copy, and save
+
+## Backup
+
+floppy backs up when the drive is connected, then every time you save. The first backup takes longer. After that, only changed files are copied. If the drive isn't connected, floppy catches up later, and reminds you after 3 days without a backup.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/backup-en-dark.webp"><img src="docs/backup-en-light.webp" alt="Backup settings"></picture>
 
-## Plays everything
+The backup is an ordinary folder. You can open it without floppy:
 
-Hear the song, the beats and every take without opening the project.
+```text
+floppy backup/
+├── Latest/            your projects as they are now
+└── Old versions/
+    ├── 2026-12-29/    from before that day's changes
+    └── 2026-12-30/
+```
+
+**Going back.** Open a project, find the date under **Backup history** and click **Restore**. It is saved as a new file next to your current project and doesn't replace it. Earlier versions are kept for 30 days, 90 days or a year.
+
+Plugins and sound libraries aren't backed up. Files that are only in OneDrive or iCloud aren't downloaded or backed up either, and floppy tells you how many it skipped.
+
+## Your projects
+
+**Play.** Hear the song, the beats and every take without opening the project. Any file can be looped.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/listen-en-dark.webp"><img src="docs/listen-en-light.webp" alt="A project with its song playing"></picture>
 
-## Keeps projects in order
+To hear the whole song, drop a finished one on the project. On Windows, FL Studio can also export an MP3 in the background.
 
-One list for all your projects, with tempo, key and notes. A project can be in several categories.
+**Organize.** Drag projects into categories. A project can be in several, and an EP or album can have its own place inside a category. Categories, names and notes are only kept in floppy, so your folders and file names don't change.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/sort-en-dark.webp"><img src="docs/sort-en-light.webp" alt="Choosing several categories for a project"></picture>
 
-## Logic and Ableton too
+| On each project | Where it comes from |
+| :-- | :-- |
+| **Tempo** | The project itself |
+| **Key** | The file name. If it isn't there, floppy listens to the song or main beat |
+| **Notes, name, categories** | You |
+| **Files** | What was collected, what is outside, what is missing |
+| **Backup history** | One version a day |
 
-Projects from Logic Pro and Ableton Live appear in the same list. Play their sounds, see what is missing, and back them up.
+Search by name or note, and sort by last saved, name, BPM or key.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/mac-en-dark.webp"><img src="docs/mac-en-light.webp" alt="floppy on a Mac"></picture>
+**Versions.** When a client wants changes, make a new version. floppy copies the project file and leaves the original as it is. Each version has its own notes and songs, and in the list it is still one song. Switch between two versions while playing, and the other one goes on at the same place.
 
-## Checks before you delete
+**Send.** Give a client just the song, named after the song and version, or the whole project as a ZIP with the sounds it uses.
 
-Choose a folder you want to clear out, and see which files your projects still need.
+## Missing files
+
+floppy lists every file your projects need but can't find, with its name and where it was.
+
+| Project | What to do |
+| :-- | :-- |
+| FL Studio | Click **Choose file** and select the file. floppy saves it in the project |
+| Ableton Live, Logic Pro | Put the file back where it was, or locate it in Live or Logic |
+| Any | Click **Ignore** if you don't need it. You can bring it back later |
+
+## Before you delete
+
+Choose a folder you want to clear out, such as Downloads. floppy shows which FL Studio projects use files from it, and whether they have been collected. It also tells you when an Ableton project still needs something there. For Logic projects it can't tell yet, so check in Logic first.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/check-en-dark.webp"><img src="docs/check-en-light.webp" alt="Checking the Downloads folder"></picture>
 
-<br>
+Don't delete files marked **Keep**. They are used inside a plugin, or another file has the same name and FL could pick the wrong one. floppy only checks files your projects use, so look for anything else you need before you delete a whole folder.
 
 ## Works with
 
@@ -67,36 +135,68 @@ Choose a folder you want to clear out, and see which files your projects still n
 | Windows | ✓ | ✓ | |
 | Mac | ✓ | ✓ | ✓ |
 | Organize, play, back up | ✓ | ✓ | ✓ |
+| Versions and sending | ✓ | ✓ | ✓ |
 | Show missing files | ✓ | ✓ | ✓ |
 | Auto collect | ✓ | | |
 
-**Auto collect works with FL Studio only for now.** floppy never changes Ableton or Logic projects. It lists the files that are outside the project, and you bring them in yourself:
-
-- Ableton Live: **File > Collect All and Save**
-- Logic Pro: **File > Project Settings > Assets**, select what to copy, and save
-
-## Your files stay yours
-
-- floppy never changes a project file.
-- It never deletes your originals, and never overwrites a file with a different one.
-- It never uploads your music, and there is no account. It goes online only to look for a new version, and you can turn that off.
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/mac-en-dark.webp"><img src="docs/mac-en-light.webp" alt="floppy on a Mac"></picture>
 
 ## Install
 
-**Windows.** Open the installer. If Windows shows a warning, choose **More info**, then **Run anyway**.
+**Windows 10 and 11.** [Download](https://github.com/zihan1011-lin/floppy/releases/latest) the `.exe` and open it. If Windows shows a warning, choose **More info**, then **Run anyway**. floppy updates itself after that.
 
-**Mac.** Open the downloaded file and drag floppy to Applications. If macOS won't open it, click **Done**, then go to **System Settings > Privacy & Security** and click **Open Anyway**. Confirm once more with your Mac password or Touch ID. Needs macOS 13 or later and Apple silicon. So far it has only been tried on macOS 26.
+**Mac.** It needs Apple silicon and macOS 13 or later.
 
-The warnings appear because floppy isn't signed yet. On Windows floppy updates itself. On a Mac, download the new version and replace the old one.
+1. [Download](https://github.com/zihan1011-lin/floppy/releases/latest) the `.dmg`, open it and drag floppy to Applications.
+2. Open floppy. If macOS won't open it, click **Done**.
+3. Go to **System Settings > Privacy & Security** and click **Open Anyway**.
+4. Confirm once more with your Mac password or Touch ID.
+
+To update on a Mac, download the new version and replace the old one.
+
+The warnings appear because floppy isn't signed yet.
+
+## Privacy
+
+- Your projects and music stay on your computer and your drives. floppy doesn't upload them.
+- There is no account and no tracking.
+- The key is worked out on your computer.
+- floppy goes online only to look for a new version, once a day. You can turn that off in Settings.
+
+## Questions
+
+**Does floppy change my projects?**
+No. It never edits a project file, never deletes your originals, and never overwrites a file with a different one. It only moves a project when you choose **Move to folder**, and you can undo that right after.
+
+**Does it cost anything?**
+floppy is free during the beta.
+
+**Do I have to keep it open?**
+No. Close the window and it keeps working in the background.
+
+**What if I delete a project by mistake?**
+It stays in the backup under **Old versions** for as long as you keep backup history.
+
+**Can I open a project from the backup drive?**
+Don't edit it there. Open the one on your computer, or use **Restore**.
+
+**Something in the list isn't my project.**
+Choose **Remove from floppy** under **…**. No files are deleted, and you can bring it back in Settings.
+
+**How do I uninstall it?**
+Like any other app. Your projects, the collected files and the backup stay where they are.
 
 ## About this beta
 
-Not many people have used floppy yet, so keep any backup you already have and try it on a less important project first. You use it at your own risk. The detected key can be wrong, and you can set it by hand.
+- Not many people have used floppy yet. Keep any backup you already have, and try it on a less important project first. You use it at your own risk.
+- On a Mac, it has only been tried on macOS 26.
+- The detected key can be wrong, most often by naming the relative major of a minor key. You can set it by hand.
+- Demo projects that come with Ableton Live can show up in the list. You can remove them.
 
-[What's new](CHANGELOG.md) · [Report a problem](https://github.com/zihan1011-lin/floppy/issues)
+Something wrong or missing? [Report a problem](https://github.com/zihan1011-lin/floppy/issues). A screenshot helps a lot. Please hide personal details first. Earlier changes are in [What's new](CHANGELOG.md).
 
 <br>
 
-<sub>The projects in the pictures are made up. Their names are borrowed from Frank Ocean, Blood Orange and Jim Legxacy, who have nothing to do with floppy. FL Studio is a trademark of Image-Line, Ableton Live of Ableton, and Logic Pro of Apple. floppy is not affiliated with any of them. Built with [Tauri](https://tauri.app). Fonts: Host Grotesk and Noto Sans SC, SIL Open Font License.</sub>
+<sub>The projects in the pictures are made up. Their names are borrowed from Frank Ocean, Blood Orange and Jim Legxacy, who have nothing to do with floppy. FL Studio is a trademark of Image-Line, Ableton Live of Ableton, and Logic Pro of Apple. floppy is not affiliated with any of them. Built with [Tauri](https://tauri.app). Fonts: Host Grotesk and Noto Sans SC, [SIL Open Font License](licenses).</sub>
 
 <sub>© 2026 floppy. All rights reserved. floppy is not open source. Please don't modify, resell or upload it elsewhere.</sub>
