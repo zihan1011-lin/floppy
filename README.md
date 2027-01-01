@@ -92,7 +92,7 @@ Plugins and sound libraries aren't backed up. Files that are only in OneDrive or
 
 To hear the whole song, drop a finished one on the project. On Windows, FL Studio can also export an MP3 in the background.
 
-**Organize.** Drag projects into categories. A project can be in several, and an EP or album can have its own place inside a category. Categories, names and notes are only kept in floppy, so your folders and file names don't change.
+**Organize.** Your folders show up as categories, and follow when you add, rename or delete a folder on your computer. You can also make your own, sort them by dragging, and put an EP or album inside another category. Select several projects to move them in together. A project can be in more than one category. What you change in floppy stays in floppy: your folders and file names don't change.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/sort-en-dark.webp"><img src="docs/sort-en-light.webp" alt="Choosing several categories for a project"></picture>
 
@@ -104,7 +104,7 @@ To hear the whole song, drop a finished one on the project. On Windows, FL Studi
 | **Files** | What was collected, what is outside, what is missing |
 | **Backup history** | One version a day |
 
-Search by name or note, and sort by last saved, name, BPM or key.
+Search by name or note, and sort by last saved, name, BPM or key. On a Mac, you can also filter by Finder tags.
 
 **Versions.** When a client wants changes, make a new version. floppy copies the project file and leaves the original as it is. Each version has its own notes and songs, and in the list it is still one song. Switch between two versions while playing, and the other one goes on at the same place.
 
@@ -152,7 +152,7 @@ Don't delete files marked **Keep**. They are used inside a plugin, or another fi
 3. Go to **System Settings > Privacy & Security** and click **Open Anyway**.
 4. Confirm once more with your Mac password or Touch ID.
 
-To update on a Mac, download the new version and replace the old one.
+To update on a Mac, download the new version and replace the old one. Version 0.4.0 on a Mac can't see that there is a new one, so please download it here.
 
 The warnings appear because floppy isn't signed yet.
 
@@ -191,7 +191,6 @@ Like any other app. Your projects, the collected files and the backup stay where
 - Not many people have used floppy yet. Keep any backup you already have, and try it on a less important project first. You use it at your own risk.
 - On a Mac, it has only been tried on macOS 26.
 - The detected key can be wrong, most often by naming the relative major of a minor key. You can set it by hand.
-- Demo projects that come with Ableton Live can show up in the list. You can remove them.
 
 Something wrong or missing? [Report a problem](https://github.com/zihan1011-lin/floppy/issues). A screenshot helps a lot. Please hide personal details first. Earlier changes are in [What's new](CHANGELOG.md).
 

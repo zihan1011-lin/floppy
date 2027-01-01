@@ -2,6 +2,34 @@
 
 [中文](CHANGELOG.zh.md)
 
+## 0.5.0
+
+**Categories**
+
+- When you create, rename or delete a folder on your computer, the categories on the left follow. A folder icon means it comes from your computer, a tag icon means it is only in floppy.
+- Drag categories to sort them or put one into another. Double-click to rename, right-click for more, and pin what matters. Changes can be undone.
+- Select several projects and put them in a category together. No files on your computer move.
+
+**Mac**
+
+- Finder tags on a project or its folder show next to its name in the same color, and you can filter by them. A folder with a color tag has that color in the sidebar too.
+
+**Everywhere else**
+
+- A back button in projects and help takes you to where you were. Esc works too.
+- While something is in the player, Space only plays or pauses.
+- Choose a key in two columns: the note on the left, major or minor on the right.
+- In the setup, select projects by folder, search them or select all. A bar shows how far it is.
+- Much faster with a large number of projects.
+- Demo projects that came with Ableton Live are left out.
+- If looking for updates fails, floppy says why.
+
+**Updating**
+
+- **Windows:** floppy updates itself.
+- **Mac:** download the `.dmg` and replace the old version. Version 0.4.0 on a Mac can't see that there is a new one.
+- If you had removed a category that came from a folder, it can show up once more. Remove it again and it stays away.
+
 ## 0.4.0
 
 **New on both Windows and Mac**
